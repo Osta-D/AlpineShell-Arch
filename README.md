@@ -5,8 +5,8 @@ Android app. The app downloads `ArchARM-v3.tar.gz` from this
 repository's releases, verifies its SHA-256, and runs it with proot as
 an optional second environment next to Alpine Linux.
 
-This repository contains only the Arch root filesystem archive and this
-README. It does not contain the Alpine Shell app source code.
+This repository contains only the Arch root filesystem archive, a signed
+update manifest (`manifest.json` + `manifest.json.sig`) and this README. It does not contain the Alpine Shell app source code.
 
 ## Source
 
@@ -68,6 +68,20 @@ marking and friends) are disabled via `/etc/pacman.d/hooks` symlinks to
 
 The same checksum is pinned inside the Alpine Shell app and verified
 before extraction.
+
+## Update manifest
+
+`manifest.json` on the main branch tells the app the latest archive
+version, its download URL, SHA-256 and size, plus the existing-install
+patch rules (IgnorePkg additions/removals, disabled pacman hooks and
+removed database packages), so future archive updates do not need a
+new app version. The manifest is signed with an ECDSA P-256 key; the
+detached base64 signature is in `manifest.json.sig` and the app
+verifies it against a public key embedded in the app before trusting
+the manifest. On any failure (offline, bad signature, malformed or
+older than the bundled archive) the app falls back to the archive
+values bundled in the app. The private signing key is not in this
+repository.
 
 ## Licenses
 
