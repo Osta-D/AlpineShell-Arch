@@ -1,7 +1,7 @@
 # AlpineShell-Arch
 
 Trimmed Arch Linux ARM (aarch64) root filesystem for the Alpine Shell
-Android app. The app downloads `ArchARM-v2.tar.gz` from this
+Android app. The app downloads `ArchARM-v3.tar.gz` from this
 repository's releases, verifies its SHA-256, and runs it with proot as
 an optional second environment next to Alpine Linux.
 
@@ -33,17 +33,22 @@ pacman, bash, coreutils, glibc and the base system are kept.
 Since v2, the local pacman database entries for the removed kernel,
 firmware and initramfs packages (`linux-aarch64`, `linux-firmware` and
 its split packages, `mkinitcpio`, `mkinitcpio-busybox`) are removed as
-well, and `pacman.conf` carries an `IgnorePkg` line for them (plus
-`hwdata` and `linux-api-headers`). Without this, `pacman -Syu` would
-reinstall the kernel and firmware even though they cannot be used
-under proot.
+well, and `pacman.conf` carries an `IgnorePkg` line for them. Without
+this, `pacman -Syu` would reinstall the kernel and firmware even
+though they cannot be used under proot.
+
+Since v3, the systemd/sshd pacman hooks that cannot work under proot
+(daemon reload, sysctl, udev reload, dbus reload, depmod, sshd restart
+marking and friends) are disabled via `/etc/pacman.d/hooks` symlinks to
+`/dev/null`, so upgrades no longer print hook errors. `hwdata` and
+`linux-api-headers` are no longer ignored; they upgrade normally.
 
 ## Configuration
 
 - `pacman.conf`: `DisableSandbox` is set (pacman's sandbox cannot run
   under proot), `ParallelDownloads = 5`, no `DownloadUser`, and an
   `IgnorePkg` line keeps the kernel, firmware and initramfs packages
-  (plus `hwdata` and `linux-api-headers`) from coming back on upgrade.
+  from coming back on upgrade.
 - DNS: `1.1.1.1` and `8.8.8.8` in `/etc/resolv.conf`.
 - Mirror: the official Geo-IP mirror from the upstream mirrorlist.
 - Shell prompt: `[arch \w]$ ` so it is clear when a session is Arch.
@@ -56,10 +61,10 @@ under proot.
 
 ## Archive
 
-- File: `ArchARM-v2.tar.gz`
+- File: `ArchARM-v3.tar.gz`
 - Size: 140386732 bytes
 - SHA-256:
-  `2e4f4e66b08cb34beffcb60b6ba1c5e36a8648b46607e0daae19ec777fd4c664`
+  `bacbd8413ca7a361acefdbdf43386b1342f11552c39f49bb9a078e0a94b0342d`
 
 The same checksum is pinned inside the Alpine Shell app and verified
 before extraction.
