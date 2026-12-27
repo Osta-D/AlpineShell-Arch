@@ -62,7 +62,7 @@ marking and friends) are disabled via `/etc/pacman.d/hooks` symlinks to
 ## Archive
 
 - File: `ArchARM-v3.tar.gz`
-- Size: 140386732 bytes
+- Size: 140418847 bytes
 - SHA-256:
   `bacbd8413ca7a361acefdbdf43386b1342f11552c39f49bb9a078e0a94b0342d`
 
