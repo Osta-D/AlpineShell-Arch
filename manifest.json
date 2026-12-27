@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "archiveVersion": 3,
+  "downloadUrl": "https://github.com/Osta-D/AlpineShell-Arch/releases/download/v3/ArchARM-v3.tar.gz",
+  "sha256": "bacbd8413ca7a361acefdbdf43386b1342f11552c39f49bb9a078e0a94b0342d",
+  "sizeBytes": 140418847,
+  "patch": {
+    "ignorePkgAdd": [
+      "linux-aarch64",
+      "linux-firmware",
+      "linux-firmware-*",
+      "mkinitcpio",
+      "mkinitcpio-busybox"
+    ],
+    "ignorePkgRemove": [
+      "hwdata",
+      "linux-api-headers"
+    ],
+    "disabledHooks": [
+      "10-openssh-mark-sshd-for-restart.hook",
+      "25-systemd-binfmt.hook",
+      "25-systemd-sysctl.hook",
+      "30-systemd-daemon-reload-system.hook",
+      "30-systemd-daemon-reload-user.hook",
+      "35-systemd-enqueue-marked.hook",
+      "35-systemd-udev-reload.hook",
+      "35-systemd-update.hook",
+      "dbus-reload.hook",
+      "60-depmod.hook"
+    ],
+    "removedDbPackages": [
+      "linux-aarch64",
+      "linux-firmware",
+      "linux-firmware-*",
+      "mkinitcpio",
+      "mkinitcpio-busybox"
+    ]
+  }
+}
